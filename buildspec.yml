@@ -14,3 +14,7 @@ phases:
                 commands:
                         - docker push 372546842286.dkr.ecr.ap-south-1.amazonaws.com/zaid-app:$COMMIT_HASH
                         - docker push 372546842286.dkr.ecr.ap-south-1.amazonaws.com/zaid-app:latest
+artifacts:
+  files:
+    - appspec.yml
+    - scripts/**	
