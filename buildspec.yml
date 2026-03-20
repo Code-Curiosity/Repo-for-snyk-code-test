@@ -4,7 +4,7 @@ phases:
         pre_build:
                 commands:
                         - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
-                        - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 372546842286.dkr.ecr.ap-south->
+                        - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 372546842286.dkr.ecr.ap-south-1.amazonaws.com
         build:
                 commands:
                         - docker build -t zaid-app:$COMMIT_HASH .
