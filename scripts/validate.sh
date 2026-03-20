@@ -1,3 +1,3 @@
 docker ps
-curl http//localhost:9001
+curl http://localhost:9001
 
