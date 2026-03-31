@@ -1,17 +1,41 @@
 version: 0.2
 
 phases:
+  install:
+    commands:
+      - echo "Installing Snyk"
+      - npm install -g snyk
+
   pre_build:
     commands:
+      - echo "Authenticating Snyk"
+      - snyk auth $SNYK_TOKEN
+
       - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+
+      - echo "Logging into ECR"
       - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 372546842286.dkr.ecr.ap-south-1.amazonaws.com
+
   build:
     commands:
+      - echo "Running Snyk dependency scan"
+      - snyk test --severity-threshold=high
+
+      - echo "Running Snyk code scan"
+      - snyk code test
+
+      - echo "Building Docker image"
       - docker build -t zaid-app:$COMMIT_HASH .
+
+      - echo "Running Snyk container scan"
+      - snyk container test zaid-app:$COMMIT_HASH --severity-threshold=high
+
       - docker tag zaid-app:$COMMIT_HASH 372546842286.dkr.ecr.ap-south-1.amazonaws.com/zaid-app:$COMMIT_HASH
       - docker tag zaid-app:$COMMIT_HASH 372546842286.dkr.ecr.ap-south-1.amazonaws.com/zaid-app:latest
+
   post_build:
     commands:
+      - echo "Pushing image to ECR"
       - docker push 372546842286.dkr.ecr.ap-south-1.amazonaws.com/zaid-app:$COMMIT_HASH
       - docker push 372546842286.dkr.ecr.ap-south-1.amazonaws.com/zaid-app:latest
 
