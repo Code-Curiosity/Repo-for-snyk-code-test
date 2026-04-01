@@ -10,6 +10,9 @@ phases:
     commands:
       - echo "Authenticating Snyk"
       - snyk auth $SNYK_TOKEN
+      
+      # Set org explicitly (VERY IMPORTANT)
+      - snyk config set org=hitansh207
 
       - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
 
