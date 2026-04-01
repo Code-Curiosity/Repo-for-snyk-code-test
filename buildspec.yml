@@ -22,10 +22,10 @@ phases:
   build:
     commands:
       - echo "Running Snyk dependency scan"
-      - snyk test --severity-threshold=high
+      - snyk test --org=hitansh207 --severity-threshold=high
 
       - echo "Running Snyk code scan"
-      - snyk code test
+      - snyk code test --org=hitansh207
 
       - echo "Building Docker image"
       - docker build -t zaid-app:$COMMIT_HASH .
